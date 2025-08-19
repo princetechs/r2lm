@@ -13,6 +13,25 @@ RSpec.describe R2lm do
     end
   end
 
+  describe ".simple" do
+    it "creates a BaseMemory instance" do
+      memory = R2lm.simple("test.json")
+      expect(memory).to be_a(R2lm::BaseMemory)
+    end
+  end
+
+  describe ".setup" do
+    it "creates a profile memory with setup" do
+      memory = R2lm.setup("/tmp", user_id: 123, type: :profile)
+      expect(memory).to be_a(R2lm::ProfileMemory)
+    end
+
+    it "creates a simple memory with setup" do
+      memory = R2lm.setup("/tmp", type: :simple)
+      expect(memory).to be_a(R2lm::BaseMemory)
+    end
+  end
+
   describe ".remember" do
     it "stores a memory using the memory instance" do
       memory = R2lm.profile("test.json", user_id: 123)

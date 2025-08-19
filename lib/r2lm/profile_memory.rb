@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
-require_relative 'simple_memory'
+require_relative 'base_memory'
 
 module R2lm
   # Profile-based memory management for universal use
   # Handles user profiles, preferences, and long-term memory
-  class ProfileMemory < SimpleMemory
+  # Extends BaseMemory for profile-specific functionality
+  class ProfileMemory < BaseMemory
     PROFILE_CATEGORIES = %w[
       name personal_facts preferences goals skills 
       projects events friends family conversation

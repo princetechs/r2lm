@@ -1,21 +1,27 @@
 # frozen_string_literal: true
 
 require_relative "r2lm/version"
-require_relative "r2lm/simple_memory"
+require_relative "r2lm/memory_interface"
+require_relative "r2lm/base_memory"
 require_relative "r2lm/profile_memory"
+require_relative "r2lm/memory_factory"
 
 module R2lm
   class Error < StandardError; end
   
   # Profile-based memory management
   def self.profile(storage_path, user_id: nil)
-    ProfileMemory.new(storage_path, user_id: user_id)
+    MemoryFactory.profile(storage_path, user_id: user_id)
+  end
+
+  # Simple memory management
+  def self.simple(storage_path)
+    MemoryFactory.simple(storage_path)
   end
 
   # Quick setup for common use cases
-  def self.setup(storage_dir, user_id: nil)
-    storage_path = File.join(storage_dir, "user_#{user_id}_memories.json")
-    profile(storage_path, user_id: user_id)
+  def self.setup(storage_dir, user_id: nil, type: :profile)
+    MemoryFactory.setup(storage_dir, user_id: user_id, type: type)
   end
 
   # Memory helpers for common operations
