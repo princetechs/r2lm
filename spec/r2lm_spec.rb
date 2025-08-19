@@ -5,7 +5,44 @@ RSpec.describe R2lm do
     expect(R2lm::VERSION).not_to be nil
   end
 
-  it "does something useful" do
-    expect(false).to eq(true)
+  describe ".profile" do
+    it "creates a ProfileMemory instance" do
+      memory = R2lm.profile("test.json", user_id: 123)
+      expect(memory).to be_a(R2lm::ProfileMemory)
+      expect(memory.instance_variable_get(:@user_id)).to eq(123)
+    end
+  end
+
+  describe ".remember" do
+    it "stores a memory using the memory instance" do
+      memory = R2lm.profile("test.json", user_id: 123)
+      R2lm.remember(memory, "Test content", category: 'test')
+      
+      memories = memory.get
+      expect(memories.any? { |m| m['content'] == 'Test content' }).to be true
+    end
+  end
+
+  describe ".recall" do
+    it "builds context from memory" do
+      memory = R2lm.profile("test.json", user_id: 123)
+      memory.store_profile("User's name is Alice", category: 'name')
+      
+      context = R2lm.recall(memory, query: "What is my name?")
+      expect(context).to include("Alice")
+    end
+  end
+
+  describe ".summarize" do
+    it "builds conversation summary" do
+      memory = R2lm.profile("test.json", user_id: 123)
+      messages = [
+        { role: 'user', content: 'What is my name?' },
+        { role: 'assistant', content: 'Your name is Alice!' }
+      ]
+      
+      summary = R2lm.summarize(memory, messages)
+      expect(summary).to include("Alice")
+    end
   end
 end
